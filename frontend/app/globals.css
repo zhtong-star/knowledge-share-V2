@@ -1,0 +1,206 @@
+/* app/globals.css */
+@import "tailwindcss";
+
+/* Claude 风格配色方案 */
+:root {
+  /* 主色调 - Claude 蓝 */
+  --claude-blue: #5c5ce6;
+  --claude-blue-hover: #4a4ad4;
+  --claude-blue-light: #e8e8ff;
+
+  /* 中性色 */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fc;
+  --bg-tertiary: #f0f1f5;
+
+  /* 文字色 */
+  --text-primary: #1a1a2e;
+  --text-secondary: #5c5c7c;
+  --text-tertiary: #8a8aa8;
+
+  /* 边框色 */
+  --border-light: #e5e6eb;
+  --border-medium: #d5d6e0;
+
+  /* 功能色 */
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+
+  /* 阴影 */
+  --shadow-sm: 0 1px 2px rgba(92, 92, 230, 0.05);
+  --shadow-md: 0 4px 12px rgba(92, 92, 230, 0.08);
+  --shadow-lg: 0 8px 24px rgba(92, 92, 230, 0.12);
+  --shadow-xl: 0 16px 48px rgba(92, 92, 230, 0.15);
+}
+
+/* 深色模式支持 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #252542;
+    --bg-tertiary: #2f2f5a;
+    --text-primary: #f0f0ff;
+    --text-secondary: #a0a0c0;
+    --text-tertiary: #6c6c8a;
+    --border-light: #3a3a5a;
+    --border-medium: #4a4a6a;
+  }
+}
+
+/* 基础样式 */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+/* 滚动条美化 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* 通用组件样式 */
+.card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--claude-blue-light);
+}
+
+.btn-primary {
+  background: var(--claude-blue);
+  color: white;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--claude-blue-hover);
+}
+
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--claude-blue);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: var(--border-medium);
+}
+
+.input-field {
+  width: 100%;
+  border: 1px solid var(--border-light);
+  border-radius: 0.5rem;
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--claude-blue);
+  box-shadow: 0 0 0 1px var(--claude-blue);
+}
+
+.tag {
+  background: var(--claude-blue-light);
+  color: var(--claude-blue);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-weight: 500;
+}
+
+.page-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+}
+
+.empty-state-icon {
+  font-size: 3.75rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+.empty-state-text {
+  color: var(--text-tertiary);
+  font-size: 0.875rem;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-text {
+  background: linear-gradient(to right, var(--claude-blue), #9333ea);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

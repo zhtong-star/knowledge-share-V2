@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx prisma *)",
+      "Bash(pnpm remove *)",
+      "Bash(pnpm add *)",
+      "Bash(ping -c 2 postgres.railway.internal)",
+      "Bash(pnpm run *)",
+      "Bash(pnpm create *)",
+      "Bash(findstr \"知识共享\")"
+    ]
+  }
+}
